@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-skin="crystal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>岚序 Lanxu — 本地优先的随记、日程、专注与写作工作台</title>
+  <meta name="description" content="岚序 Lanxu：本地优先的个人随记、日程、专注与长文写作工作台。Windows 与 Android 离线完整运行，十六套昼夜外观与局域网同步。">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('lanxu_fusion_theme_v1');
+        var theme = (savedTheme === 'light' || savedTheme === 'dark')
+          ? savedTheme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var savedSkin = localStorage.getItem('lanxu_fusion_skin_v1');
+        if (savedSkin && /^(crystal|coast|ink|classic|journal|pixel|cyber|wuxia)$/.test(savedSkin)) {
+          document.documentElement.setAttribute('data-skin', savedSkin);
+        }
+        var savedLang = localStorage.getItem('lanxu_fusion_lang_v1');
+        if (savedLang === 'en') {
+          document.documentElement.setAttribute('lang', 'en');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./variants/fusion/styles/fusion.css">
+  <link rel="stylesheet" href="./variants/fusion/styles/pixel-canvas.css">
+  <link rel="stylesheet" href="./variants/fusion/demo/demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">跳至正文</a>
+
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand-lockup" href="#hero" aria-label="岚序 Lanxu">
+          <svg class="lanxu-mark" role="img" aria-label="岚序" viewBox="70 70 1114 1114">
+            <path class="ridge-upper" d="M157 802 420 405C459 346 490 297 542 297C630 297 675 444 754 509C775 528 790 498 833 498C902 498 942 575 1012 678C903 607 815 568 733 571C655 573 573 611 522 661C443 735 414 705 342 709C275 712 212 746 157 802Z"/>
+            <path class="ridge-lower" d="M171 956C82 956 94 901 188 839C367 719 403 817 533 788C679 755 705 631 816 627C862 625 890 656 969 725L1074 820C1162 900 1169 956 1081 956Z"/>
+          </svg>
+          <span class="brand-name" data-i18n="brandName">岚序</span>
+        </a>
+        <span class="header-chapter-crumb"><span class="crumb-num" id="header-crumb-num">01</span><span id="header-crumb-label">首页</span></span>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="topbar-focus-capsule" class="focus-capsule" hidden data-i18n-aria="focusCapsuleAria" aria-label="跳至正在进行的专注计时">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="topbar-focus-time">25:00</span>
+        </button>
+
+        <button type="button" id="pixel-mode-btn" class="pixel-mode-btn"><svg class="mode-icon-pixel" width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M0 2h6v6H0zM9 0h5v5H9zM1 10h5v5H1zM8 7h7v7H8z"/></svg><svg class="mode-icon-glass" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="M4 8a4 4 0 0 1 4-4"/></svg><span class="mode-label-full">像素画布</span><span class="mode-label-short">像素</span></button>
+        <div class="lang-switch" role="group" data-i18n-aria="langSwitchAria" aria-label="切换中文与英文界面">
+          <span class="lang-thumb" id="lang-thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false" aria-label="切换深色">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+
+        <a href="#releases" class="header-download-btn"><span data-i18n="navGet">下载</span><span aria-hidden="true">↓</span></a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="menuOpenAria" aria-label="展开导航菜单">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile" hidden>
+        <a href="#hero" class="drawer-link" data-chapter="hero"><span class="drawer-idx">01</span><span class="drawer-title" data-i18n="navHero">首页</span></a>
+        <a href="#demo" class="drawer-link" data-chapter="demo"><span class="drawer-idx">02</span><span class="drawer-title" data-i18n="navDemo">演示</span></a>
+        <a href="#desk" class="drawer-link" data-chapter="desk"><span class="drawer-idx">03</span><span class="drawer-title" data-i18n="navNote">工作台</span></a>
+        <a href="#shots" class="drawer-link" data-chapter="shots"><span class="drawer-idx">04</span><span class="drawer-title" data-i18n="navDevices">实拍</span></a>
+        <a href="#themes" class="drawer-link" data-chapter="themes"><span class="drawer-idx">05</span><span class="drawer-title" data-i18n="navThemes">外观</span></a>
+        <a href="#releases" class="drawer-link" data-chapter="releases"><span class="drawer-idx">06</span><span class="drawer-title" data-i18n="navGet">下载</span></a>
+    </nav>
+  </header>
+
+  <nav class="bookmark-rail" id="bookmark-rail" data-i18n-aria="navRailAria">
+    <div class="rail-track"><div class="rail-progress"></div></div>
+        <a href="#hero" class="rail-item" data-chapter="hero"><span class="rail-num">01</span><span class="rail-label" data-i18n="navHero">首页</span></a>
+        <a href="#demo" class="rail-item" data-chapter="demo"><span class="rail-num">02</span><span class="rail-label" data-i18n="navDemo">演示</span></a>
+        <a href="#desk" class="rail-item" data-chapter="desk"><span class="rail-num">03</span><span class="rail-label" data-i18n="navNote">工作台</span></a>
+        <a href="#shots" class="rail-item" data-chapter="shots"><span class="rail-num">04</span><span class="rail-label" data-i18n="navDevices">实拍</span></a>
+        <a href="#themes" class="rail-item" data-chapter="themes"><span class="rail-num">05</span><span class="rail-label" data-i18n="navThemes">外观</span></a>
+        <a href="#releases" class="rail-item" data-chapter="releases"><span class="rail-num">06</span><span class="rail-label" data-i18n="navGet">下载</span></a>
+    <div class="rail-sep"></div>
+    <button id="rail-mode-btn" class="rail-mode-btn"><span class="rail-mode-icon"><svg class="mode-icon-pixel" width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M0 2h6v6H0zM9 0h5v5H9zM1 10h5v5H1zM8 7h7v7H8z"/></svg><svg class="mode-icon-glass" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="M4 8a4 4 0 0 1 4-4"/></svg></span><span class="rail-label">像素</span></button>
+  </nav>
+
+  <main id="main-content">
+
+    <section id="hero" class="hero-desk" aria-label="Lanxu">
+      <div class="hero-e-stage">
+      <div class="hero-photo-backdrop" aria-hidden="true">
+        <img id="hero-scene-img" class="hero-scene-img" src="./variants/fusion/assets/hero-day.webp" alt="" width="1672" height="941" decoding="async" fetchpriority="high">
+        <div class="hero-left-fade"></div>
+        <div class="hero-caustic-sweep" id="hero-caustic-sweep"></div>
+      </div>
+
+      <div class="hero-grid">
+
+        <div class="hero-editorial">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">WINDOWS · ANDROID · 本地优先</p>
+          <h1 id="hero-title" class="hero-title" data-i18n="heroTitle">岚序</h1>
+          <p class="hero-facets" data-i18n="heroFacets">随记 · 日程 · 专注 · 写作</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#demo" data-i18n="heroCtaDemo">观看演示</a>
+            <a class="btn-ghost" href="#desk" data-i18n="heroCtaTry">体验工作台</a>
+          </div>
+        </div>
+
+
+        <div id="optical-desk-stage" class="optical-desk-stage" data-zone="draft">
+
+          <div class="desk-zone-markers" aria-hidden="true">
+            <div class="zone-ring zone-ring-glass" id="zone-ring-glass"></div>
+            <div class="zone-ring zone-ring-tab" id="zone-ring-tab"></div>
+          </div>
+
+
+          <article id="hero-living-note" class="living-note" data-zone="draft">
+            <div class="note-paper-grain" aria-hidden="true"></div>
+            <div class="note-glass-refraction" aria-hidden="true"></div>
+
+            <div class="note-top-bar">
+              <button type="button" id="note-drag-handle" class="note-drag-handle" data-i18n-aria="heroNoteGripAria" aria-label="拖动随记到玻璃镇纸下或黄签，也可按左右方向键切换位置">
+                <span class="grip-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </button>
+
+              <div class="note-micro-controls">
+                <button type="button" id="hero-glass-btn" class="note-icon-btn" aria-pressed="false" data-i18n-aria="zoneGlassAria" aria-label="移至玻璃镇纸下聚焦">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="4"/>
+                    <path d="M7 9h5"/>
+                  </svg>
+                </button>
+                <button type="button" id="hero-tab-btn" class="note-lemon-tab-btn" data-i18n-aria="zoneTabAria" aria-label="同步随记并前往工作台">
+                  <span class="lemon-tab-arrow" aria-hidden="true">↓</span>
+                </button>
+              </div>
+            </div>
+
+            <label for="hero-note-input" class="sr-only" data-i18n="heroNoteLabel">随记输入</label>
+            <textarea id="hero-note-input" class="hero-note-input" rows="3" spellcheck="false" data-i18n-placeholder="heroNotePlaceholder" placeholder="写一句随记，支持 #分类 !P1 @明天 17:00"></textarea>
+
+            <div class="note-parsed-row" id="hero-parsed-chips" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+      </div>
+      <div class="hero-d-stage">
+        <div class="wrap">
+          <div id="d-canvas-stage" class="d-canvas-stage">
+            <svg class="d-stage-vector-bg" aria-hidden="true" viewBox="0 0 1200 670" preserveAspectRatio="xMidYMid slice">
+              <circle class="d-riso-sun" cx="1090" cy="82" r="130"/>
+              <path class="d-riso-ridge" d="M0 540 L130 463 524 637 920 528 1200 620 V670 H0Z"/>
+              <path fill="#20bc69" stroke="#111" stroke-width="3" d="m492 26 18 33 33 18-33 18-18 33-18-33-33-18 33-18z"/>
+            </svg>
+            <div class="d-hero-poster-type">
+              <div class="d-masthead-row"><h1 class="d-display-h1" data-i18n="heroTitle">岚序</h1><span id="d-today-stamp" class="d-date-chip"></span></div>
+              <form id="d-hero-form" class="d-live-pad" data-i18n-aria="dPadAria">
+                <textarea id="d-hero-note-input" rows="2" class="d-live-input" data-i18n-aria="heroNoteLabel" data-i18n-placeholder="heroNotePlaceholder"></textarea>
+                <div class="d-live-foot">
+                  <div id="d-hero-parsed-chips" class="d-live-tags"></div>
+                  <button type="submit" class="btn-primary btn-xs" data-i18n="dPinBtn">贴入工作台</button>
+                </div>
+              </form>
+            </div>
+            <div class="d-stage-controls">
+              <button id="d-align-btn" role="switch" aria-checked="false" data-i18n-aria="dAlignAria" class="d-paper-switch">
+                <span class="d-paper-switch-opt is-off" data-i18n="dModeScatter">散开</span>
+                <span class="d-paper-switch-track"><span class="d-paper-switch-thumb"></span></span>
+                <span class="d-paper-switch-opt is-on" data-i18n="dModeAlign">归位</span>
+              </button>
+              <button class="d-motion-btn" id="d-motion-btn" aria-pressed="false"><span class="d-motion-dot"></span><span id="d-motion-label" data-i18n="dMotionPause">暂停动效</span></button>
+            </div>
+            <svg id="d-canvas-threads" class="d-canvas-threads" aria-hidden="true"></svg>
+            <div class="d-pieces-grid">
+              <article tabindex="0" class="d-piece d-piece-sticky" data-d-piece="sticky" data-i18n-aria="dStickyAria">
+                <span class="d-tape"></span><div class="d-piece-head"><span id="d-sticky-tag"></span><span class="d-grip">⠿</span></div>
+                <h3 id="d-sticky-title"></h3>
+              </article>
+              <figure class="d-piece d-piece-shot-win" data-d-piece="shot-win" tabindex="0">
+                <img id="d-shot-win-img" alt="" decoding="async">
+                <figcaption class="d-shot-cap-bar"><span data-i18n="dWinCaption">Windows · 像素周日程</span><button data-d-zoom="win-week" class="d-zoom-chip" data-i18n="dZoomLabel">放大</button></figcaption>
+              </figure>
+              <article class="d-piece d-piece-date" data-d-piece="date" tabindex="0" data-i18n-aria="dDateAria">
+                <div class="d-piece-head" data-i18n="dDateTag">日程</div><div class="d-date-big-num" id="d-date-num"></div>
+                <div class="d-date-sub" data-i18n="dDateSub">明天 17:00 · 核对渡口终稿</div><div class="d-date-meta-row" id="d-date-weekday"></div>
+              </article>
+              <article class="d-piece d-piece-focus" data-d-piece="focus" tabindex="0" data-i18n-aria="dFocusAria">
+                <span class="d-ticket-notch d-notch-l"></span><span class="d-ticket-notch d-notch-r"></span>
+                <div class="d-piece-head"><span data-i18n="dFocusTag">专注票根</span><span id="d-ticket-dur"></span></div>
+                <div id="d-ticket-clock" class="d-ticket-clock"></div><button id="d-focus-btn" class="d-ticket-btn"></button>
+              </article>
+              <figure class="d-piece d-piece-art" data-d-piece="art" tabindex="0">
+                <img id="d-art-img" alt=""><figcaption class="d-shot-cap-bar" data-i18n="dArtCaption">山岚印记</figcaption>
+              </figure>
+              <figure class="d-piece d-piece-shot-and" data-d-piece="shot-and" tabindex="0">
+                <img id="d-shot-and-img" alt="" decoding="async">
+                <figcaption class="d-shot-cap-bar"><span>Android</span><button data-d-zoom="and-today" class="d-zoom-chip" data-i18n="dZoomLabel">放大</button></figcaption>
+              </figure>
+            </div>
+            <div class="d-canvas-footer-rail">
+              <span class="d-rail-hint"><span class="d-rail-dot"></span><span id="d-stage-status"></span></span>
+              <a href="#demo" data-i18n="heroCtaDemo">观看演示</a>
+              <span id="d-stage-coords"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-demo" id="demo" data-i18n-aria="navDemo"></section>
+
+
+    <section id="desk" class="section-desk" aria-labelledby="desk-heading">
+      <div class="wrap">
+        <div class="section-bar">
+          <div class="section-title-group">
+            <h2 id="desk-heading" class="section-title" data-i18n="benchTitle">随记流转</h2>
+            <span class="status-pill" id="local-save-indicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="benchLocalSaved">本地已存</span>
+            </span>
+          </div>
+
+
+          <div class="glass-tabs" id="bench-tabs" role="tablist" aria-label="Workflow">
+            <span class="glass-tab-lens" id="glass-tab-lens" aria-hidden="true"></span>
+            <button type="button" class="glass-tab" role="tab" data-panel="schedule" aria-selected="true" aria-controls="panel-schedule">
+              <span data-i18n="tabSchedule">日程</span>
+              <span class="tab-badge" id="badge-schedule">4</span>
+            </button>
+            <button type="button" class="glass-tab" role="tab" data-panel="focus" aria-selected="false" aria-controls="panel-focus">
+              <span data-i18n="tabFocus">专注</span>
+            </button>
+            <button type="button" class="glass-tab" role="tab" data-panel="studio" aria-selected="false" aria-controls="panel-studio">
+              <span data-i18n="tabStudio">写作</span>
+            </button>
+            <button type="button" class="glass-tab" role="tab" data-panel="lan" aria-selected="false" aria-controls="panel-lan">
+              <span data-i18n="tabLan">局域网模拟</span>
+            </button>
+          </div>
+
+          <div class="bench-util-actions">
+            <button type="button" id="bench-undo-btn" class="util-btn" disabled data-i18n="benchUndo">撤销</button>
+            <button type="button" id="bench-reset-btn" class="util-btn" data-i18n="benchReset">重置</button>
+          </div>
+        </div>
+
+
+        <div class="active-slip-bar" id="active-slip-bar">
+          <span class="slip-lemon-pin" aria-hidden="true"></span>
+          <span class="slip-tag" data-i18n="liveSlipTag">当前随记</span>
+          <label for="bench-note-input" class="sr-only" data-i18n="heroNoteLabel">随记输入</label>
+          <input id="bench-note-input" class="bench-note-input" type="text" autocomplete="off" spellcheck="false">
+          <div class="slip-chips" id="bench-parsed-chips"></div>
+        </div>
+
+
+        <div class="bench-viewport" id="bench-viewport" data-dir="forward">
+
+          <div id="panel-schedule" class="bench-panel is-active" role="tabpanel">
+            <form id="quick-capture-form" class="capture-bar">
+              <label for="quick-capture-input" class="sr-only" data-i18n="capturePlaceholder">再记一条，如：核对渡口航拍图注 #创作 !P1 @明天 17:00</label>
+              <input id="quick-capture-input" class="capture-input" type="text" autocomplete="off" data-i18n-placeholder="capturePlaceholder" placeholder="再记一条，如：核对渡口航拍图注 #创作 !P1 @明天 17:00">
+              <button type="submit" class="btn-primary btn-sm" data-i18n="captureAdd">添加</button>
+            </form>
+
+            <div id="overdue-bar" class="overdue-bar" hidden>
+              <span id="overdue-msg"></span>
+              <div class="overdue-actions">
+                <button type="button" id="postpone-btn" class="btn-lemon btn-xs" data-i18n="postponeBtn">顺延至今天</button>
+                <button type="button" id="undo-postpone-btn" class="util-btn btn-xs" hidden data-i18n="undoPostponeBtn">撤销顺延</button>
+              </div>
+            </div>
+
+            <div id="pick-banner" class="pick-banner" hidden>
+              <span id="pick-banner-text" data-i18n="pickHint">已拾起：点任一日程格放入，按 Esc 取消</span>
+              <button type="button" id="cancel-pick-btn" class="util-btn btn-xs" data-i18n="cancelPick">取消</button>
+            </div>
+
+            <div class="schedule-split">
+              <aside class="backlog-col">
+                <div class="col-head">
+                  <h3 data-i18n="backlogTitle">待排期</h3>
+                  <span class="mono-count" id="backlog-count">0</span>
+                </div>
+                <div id="backlog-list" class="slip-list" aria-live="polite"></div>
+              </aside>
+
+              <div class="calendar-col">
+                <div class="col-head">
+                  <h3 data-i18n="calendarTitle">五日排期</h3>
+                  <span class="mono-count" id="calendar-range-label"></span>
+                </div>
+                <div id="five-day-grid" class="five-day-grid"></div>
+              </div>
+            </div>
+          </div>
+
+
+          <div id="panel-focus" class="bench-panel" role="tabpanel" hidden>
+            <div class="focus-split">
+              <div class="focus-chamber" id="focus-chamber" data-running="false">
+                <div class="focus-chamber-top">
+                  <label for="focus-task-select" class="sr-only" data-i18n="focusBindLabel">绑定条目</label>
+                  <select id="focus-task-select" class="focus-select"></select>
+
+
+                  <button type="button" id="focus-optical-switch" class="optical-switch" role="switch" aria-checked="false">
+                    <span class="optical-switch-track" aria-hidden="true">
+                      <span class="optical-switch-lens"></span>
+                    </span>
+                    <span class="optical-switch-text" id="focus-switch-text" data-i18n="focusSwitchOff">就绪</span>
+                  </button>
+                </div>
+
+                <div class="focus-dial-wrap">
+                  <svg class="focus-ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-track" cx="110" cy="110" r="96"/>
+                    <circle id="focus-ring-arc" class="ring-arc" cx="110" cy="110" r="96"/>
+                  </svg>
+                  <div class="focus-readout">
+                    <div id="focus-digits" class="focus-digits">25:00</div>
+                    <div id="focus-bound-title" class="focus-bound-title"></div>
+                  </div>
+                </div>
+
+                <div class="focus-dur-bar" role="group" aria-label="Duration">
+                  <button type="button" class="dur-btn" data-min="1" aria-pressed="false">1<span data-i18n="focusMinUnit">分</span></button>
+                  <button type="button" class="dur-btn" data-min="15" aria-pressed="false">15<span data-i18n="focusMinUnit">分</span></button>
+                  <button type="button" class="dur-btn" data-min="25" aria-pressed="true">25<span data-i18n="focusMinUnit">分</span></button>
+                  <button type="button" class="dur-btn" data-min="45" aria-pressed="false">45<span data-i18n="focusMinUnit">分</span></button>
+                </div>
+
+                <div class="focus-btn-row">
+                  <button type="button" id="focus-toggle-btn" class="btn-primary btn-sm" data-i18n="focusStart">开始</button>
+                  <button type="button" id="focus-complete-btn" class="util-btn" data-i18n="focusDoneEarly">提前计入</button>
+                  <button type="button" id="focus-reset-btn" class="util-btn" data-i18n="focusReset">重置</button>
+                </div>
+              </div>
+
+              <div class="focus-stats-card">
+                <div class="col-head">
+                  <h3 data-i18n="focusChartTitle">七日记录</h3>
+                  <div class="metric-toggle" role="group" aria-label="Metric">
+                    <button type="button" class="metric-btn" data-metric="focus" aria-pressed="true" data-i18n="metricFocus">专注(分)</button>
+                    <button type="button" class="metric-btn" data-metric="done" aria-pressed="false" data-i18n="metricDone">完成</button>
+                  </div>
+                </div>
+
+                <div class="kpi-row">
+                  <div class="kpi-box">
+                    <strong id="kpi-focus-val">25m</strong>
+                    <span data-i18n="kpiTodayFocus">今日专注</span>
+                  </div>
+                  <div class="kpi-box">
+                    <strong id="kpi-done-val">1</strong>
+                    <span data-i18n="kpiDone">已完成</span>
+                  </div>
+                  <div class="kpi-box">
+                    <strong id="kpi-rev-val">1</strong>
+                    <span data-i18n="kpiDraft">文稿修订</span>
+                  </div>
+                </div>
+
+                <div id="seven-day-bars" class="bar-chart" aria-label="7-day stats"></div>
+                <p class="subtle-note" data-i18n="focusResumeHint">重启停在断点，不虚增离线时长。</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div id="panel-studio" class="bench-panel" role="tabpanel" hidden>
+            <div class="studio-bar">
+              <div class="studio-mode-group" role="group" aria-label="Editor view">
+                <button type="button" class="mode-btn" data-studio-mode="source" aria-pressed="true" data-i18n="modeSource">源码</button>
+                <button type="button" class="mode-btn" data-studio-mode="preview" aria-pressed="false" data-i18n="modePreview">排版</button>
+                <button type="button" class="mode-btn" data-studio-mode="mobile" aria-pressed="false" data-i18n="modeMobile">375px</button>
+                <button type="button" class="mode-btn" data-studio-mode="diff" aria-pressed="false" data-i18n="modeDiff">对比</button>
+              </div>
+
+              <div class="studio-actions">
+                <span class="mono-count" id="studio-meta-count"></span>
+                <button type="button" id="studio-merge-btn" class="btn-lemon btn-xs" data-i18n="studioMergeBtn">并入当前随记</button>
+                <button type="button" id="studio-save-rev-btn" class="btn-primary btn-xs" data-i18n="studioSaveRev">存修订</button>
+              </div>
+            </div>
+
+            <div class="studio-split">
+              <div class="studio-editor-col">
+                <label for="studio-title-input" class="sr-only" data-i18n="studioTitleAria">文稿标题</label>
+                <input id="studio-title-input" class="studio-title-input" type="text">
+                <div id="studio-view-box" class="studio-view-box"></div>
+              </div>
+
+              <aside class="studio-side-col">
+                <div class="col-head">
+                  <h3 data-i18n="studioExcerpts">资料摘录</h3>
+                </div>
+                <div id="studio-excerpts" class="excerpts-list"></div>
+              </aside>
+            </div>
+          </div>
+
+
+          <div id="panel-lan" class="bench-panel" role="tabpanel" hidden>
+            <div class="lan-banner">
+              <span class="lan-sim-badge" data-i18n="lanBadge">离线模拟 · 不联网</span>
+              <span class="lan-status-text" id="lan-status-text" data-i18n="lanWait">等待生成演示配对码</span>
+            </div>
+
+            <div class="lan-grid">
+              <article class="lan-card">
+                <div class="lan-card-head">
+                  <strong data-i18n="lanWinTitle">Windows 4.2.0-rc.4</strong>
+                  <span class="mono-count">LAN HOST</span>
+                </div>
+                <div id="lan-qr-panel" class="lan-qr-panel" hidden>
+                  <svg class="lan-qr-svg" viewBox="0 0 21 21" aria-label="Demo QR">
+                    <rect width="21" height="21" fill="#ffffff"/>
+                    <path fill="#0E1729" d="M1 1h7v7H1zm1 1v5h5V2zm1 1h3v3H3zM13 1h7v7h-7zm1 1v5h5V2zm1 1h3v3h-3zM1 13h7v7H1zm1 1v5h5v-5zm1 1h3v3H3zM10 2h1v3h-1zm0 5h2v2h-2zm-1 3h4v1H9zm5 0h2v2h-2zm3 0h3v1h-3zm-7 3h2v3h-2zm4 0h3v2h-3zm4 1h2v3h-2zm-5 3h2v3h-2zm4 2h3v1h-3z"/>
+                  </svg>
+                  <div class="lan-pin-block">
+                    <span class="mono-count">192.168.x.x:51742</span>
+                    <strong id="lan-pin-code" class="lan-pin-code">482-917</strong>
+                  </div>
+                </div>
+                <div class="lan-actions">
+                  <button type="button" id="lan-host-btn" class="btn-primary btn-sm" data-i18n="lanHostBtn">生成演示配对码</button>
+                  <button type="button" id="lan-reset-btn" class="util-btn" data-i18n="lanResetBtn">重置配对</button>
+                </div>
+              </article>
+
+              <article class="lan-card">
+                <div class="lan-card-head">
+                  <strong data-i18n="lanAndTitle">Android 1.1.0-beta.2</strong>
+                  <span class="mono-count">RECEIVER</span>
+                </div>
+                <div class="lan-stats-row" id="lan-stats-row"></div>
+                <div class="lan-note-preview" id="lan-note-preview"></div>
+                <p class="subtle-note" data-i18n="lanVaultNote">加密备忘录保持独立沙盒不参与明文同步；冲突保留双方副本，不静默覆盖。</p>
+                <div class="lan-actions">
+                  <button type="button" id="lan-scan-btn" class="btn-lemon btn-sm" disabled data-i18n="lanScanBtn">模拟扫码同步</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="shots" class="section-shots" aria-labelledby="shots-heading">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="shots-heading" class="section-title" data-i18n="shotsTitle">双端实拍</h2>
+
+          <div class="filter-bar" role="group" aria-label="Platform filter">
+            <button type="button" class="filter-btn" data-shot-filter="all" aria-pressed="true" data-i18n="filterAll">全部 10</button>
+            <button type="button" class="filter-btn" data-shot-filter="windows" aria-pressed="false" data-i18n="filterWin">Windows</button>
+            <button type="button" class="filter-btn" data-shot-filter="android" aria-pressed="false" data-i18n="filterAnd">Android</button>
+          </div>
+        </div>
+
+        <div id="shots-grid" class="shots-grid" aria-live="polite"></div>
+
+
+        <div class="compare-card">
+          <div class="compare-head">
+            <strong id="compare-title">昼夜对照</strong>
+            <span class="mono-count" id="compare-percent">50%</span>
+          </div>
+
+          <div id="compare-stage" class="compare-stage">
+            <img class="compare-img" id="compare-img-dark" alt="Lanxu Glass Sea dark UI" loading="lazy">
+            <div id="compare-top" class="compare-top">
+              <img class="compare-img" id="compare-img-light" alt="Lanxu Glass Sky light UI" loading="lazy">
+            </div>
+            <div id="compare-divider" class="compare-divider" aria-hidden="true">
+              <span class="compare-knob">⇄</span>
+            </div>
+            <input id="compare-range" class="compare-range" type="range" min="4" max="96" value="50"  aria-label="左右拖动对比琉璃晴空与琉璃星海界面">
+          </div>
+
+          <div class="compare-foot">
+            <span id="compare-label-left">琉璃·晴空</span>
+            <span id="compare-label-right">琉璃·星海</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="themes" class="section-themes" aria-labelledby="themes-heading">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="themes-heading" class="section-title" data-i18n="themesTitle">十六套昼夜外观</h2>
+          <div class="themes-head-actions">
+            <button type="button" id="themes-flip-btn" class="btn-primary btn-xs" data-i18n="themesFlip">翻转昼夜</button>
+            <button type="button" id="themes-reset-btn" class="util-btn btn-xs" data-i18n="themesResetOptic">默认光学</button>
+          </div>
+        </div>
+
+        <div class="themes-layout">
+          <div id="theme-stage-card" class="theme-stage-card">
+            <div class="theme-stage-bar">
+              <div class="theme-stage-id">
+                <svg class="stage-mark" viewBox="70 70 1114 1114" aria-hidden="true">
+                  <path class="ridge-upper" d="M157 802 420 405C459 346 490 297 542 297C630 297 675 444 754 509C775 528 790 498 833 498C902 498 942 575 1012 678C903 607 815 568 733 571C655 573 573 611 522 661C443 735 414 705 342 709C275 712 212 746 157 802Z"/>
+                  <path class="ridge-lower" d="M171 956C82 956 94 901 188 839C367 719 403 817 533 788C679 755 705 631 816 627C862 625 890 656 969 725L1074 820C1162 900 1169 956 1081 956Z"/>
+                </svg>
+                <div>
+                  <strong id="stage-theme-name">琉璃·晴空</strong>
+                  <span id="stage-theme-trait" class="stage-theme-trait">清透通明 · 光学钴蓝</span>
+                </div>
+              </div>
+
+              <label class="font-control">
+                <span data-i18n="fontSizeLabel">字号</span>
+                <input id="stage-font-range" type="range" min="14" max="19" value="15">
+                <output id="stage-font-out">15px</output>
+              </label>
+            </div>
+
+            <div class="theme-stage-body">
+              <div id="stage-scene-art" class="stage-scene-art"></div>
+              <div id="stage-note-cards" class="stage-note-cards"></div>
+            </div>
+          </div>
+
+          <div id="swatch-grid" class="swatch-grid" role="group" aria-label="16 themes"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="releases" class="section-releases" aria-labelledby="releases-heading">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="releases-heading" class="section-title" data-i18n="releasesTitle">内测下载</h2>
+          <button type="button" id="open-manual-btn" class="btn-primary btn-xs" data-i18n="openManualBtn">站内速览手册</button>
+        </div>
+
+        <p class="download-strip" data-i18n="downloadNotice">安装包与手册可直接下载。Windows 安装程序尚未签名，安装前请核对 SHA-256。</p>
+
+        <div class="insider-grid">
+          <article class="insider-card is-windows">
+            <div class="release-head"><strong data-i18n="winBetaName">Windows 内测安装包</strong><span class="rel-tag" data-i18n="winBetaBadge">内测 · 未签名</span></div>
+            <div class="release-meta-line" data-i18n="winBetaMeta">Windows 10 / 11 · x64 · 4.2.0-rc.4 · 77.2 MiB</div>
+            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="https://github.com/EZlove4ever/lanxu-site/releases/download/v4.2.0-rc.4/Lanxu-4.2.0-rc.4-Setup-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="winDirectBtn">下载 Windows 安装包 (.exe)</a></div>
+            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/v4.2.0-rc.4/Lanxu-Windows-4.2.0-rc.4-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="winPdfBtn">Windows 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/v4.2.0-rc.4" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
+            <details class="sha-fold">
+              <summary data-i18n="shaSummary">SHA-256 校验</summary>
+              <div class="sha-row">
+                <code>68e5486ab2517fa104776868c7455809bbb25c43ee0f9710325e149dfb6e4399</code>
+                <button type="button" class="util-btn btn-xs" data-copy="Get-FileHash .\Lanxu-4.2.0-rc.4-Setup-x64.exe -Algorithm SHA256" data-i18n="copyCmd">复制校验命令</button>
+              </div>
+            </details>
+          </article>
+          <article class="insider-card is-android">
+            <div class="release-head"><strong data-i18n="andBetaName">Android 内测安装包</strong><span class="rel-tag" data-i18n="andBetaBadge">内测</span></div>
+            <div class="release-meta-line" data-i18n="andBetaMeta">Android 8.0+ · 1.1.0-beta.2 · 3.11 MiB</div>
+            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="https://github.com/EZlove4ever/lanxu-site/releases/download/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2.apk" target="_blank" rel="noopener noreferrer" data-i18n="andDirectBtn">下载 Android 安装包 (.apk)</a></div>
+            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="andPdfBtn">Android 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/android-v1.1.0-beta.2" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
+            <details class="sha-fold">
+              <summary data-i18n="shaSummary">SHA-256 校验</summary>
+              <div class="sha-row">
+                <code>e27ff917d343ddaabde6e70925c57a62f71c7d80cf4f0bdb79c7f7fa41837355</code>
+                <button type="button" class="util-btn btn-xs" data-copy="Get-FileHash .\Lanxu-Android-1.1.0-beta.2.apk -Algorithm SHA256" data-i18n="copyCmd">复制校验命令</button>
+              </div>
+            </details>
+          </article>
+        </div>
+        <details class="stable-strip">
+          <summary data-i18n="stableGroupTitle">历史正式版入口</summary>
+          <div class="stable-grid">
+            <a class="stable-item" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer" data-i18n="winStableName">Windows 正式版 · v4.0.0</a>
+            <a class="stable-item" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/android-v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="andStableName">Android 正式版 · android-v1.0.0</a>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand-lockup" href="#hero">
+          <svg class="lanxu-mark" aria-hidden="true" viewBox="70 70 1114 1114">
+            <path class="ridge-upper" d="M157 802 420 405C459 346 490 297 542 297C630 297 675 444 754 509C775 528 790 498 833 498C902 498 942 575 1012 678C903 607 815 568 733 571C655 573 573 611 522 661C443 735 414 705 342 709C275 712 212 746 157 802Z"/>
+            <path class="ridge-lower" d="M171 956C82 956 94 901 188 839C367 719 403 817 533 788C679 755 705 631 816 627C862 625 890 656 969 725L1074 820C1162 900 1169 956 1081 956Z"/>
+          </svg>
+          <span class="brand-name" data-i18n="brandName">岚序</span>
+        </a>
+        <p class="footer-note" data-i18n="footerNote">演示内容仅保存在本机浏览器中。</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#desk" data-i18n="navNote">工作台</a>
+        <a href="#shots" data-i18n="navDevices">实拍</a>
+        <a href="#themes" data-i18n="navThemes">外观</a>
+        <a href="#releases" data-i18n="navGet">下载</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <dialog id="lightbox-dialog" class="optical-dialog" aria-labelledby="lightbox-title">
+    <div class="dialog-head">
+      <div>
+        <h3 id="lightbox-title"></h3>
+        <div id="lightbox-meta" class="mono-count"></div>
+      </div>
+      <div class="dialog-tools">
+        <button type="button" id="lightbox-zoom-btn" class="util-btn btn-xs" aria-pressed="false" data-i18n="lightboxZoom">放大 1.5×</button>
+        <button type="button" id="lightbox-prev-btn" class="util-btn btn-xs" data-i18n="lightboxPrev">上一张</button>
+        <button type="button" id="lightbox-next-btn" class="util-btn btn-xs" data-i18n="lightboxNext">下一张</button>
+        <button type="button" class="btn-primary btn-xs" data-close-dialog data-i18n="closeBtn">关闭</button>
+      </div>
+    </div>
+    <div class="dialog-body lightbox-body" id="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+
+
+  <dialog id="manual-dialog" class="optical-dialog" aria-labelledby="manual-dialog-title">
+    <div class="dialog-head">
+      <h3 id="manual-dialog-title" data-i18n="manualDialogTitle">双端速览手册（离线同源）</h3>
+      <button type="button" class="btn-primary btn-xs" data-close-dialog data-i18n="closeBtn">关闭</button>
+    </div>
+    <div class="dialog-body">
+      <p class="manual-intro" data-i18n="manualIntro">内容与软件内「设置 → 帮助与操作手册」一致。下载 PDF 后可离线查阅。</p>
+      <div class="manual-previews">
+        <figure class="manual-preview-card"><img id="manual-win-img" alt=""><figcaption id="manual-win-cap"></figcaption></figure>
+        <figure class="manual-preview-card"><img id="manual-and-img" alt=""><figcaption id="manual-and-cap"></figcaption></figure>
+      </div>
+      <div class="manual-grid">
+        <section class="manual-box">
+          <h4 data-i18n="manualWinTitle">Windows 4.2.0-rc.4</h4>
+          <ul id="manual-win-list"></ul>
+        </section>
+        <section class="manual-box">
+          <h4 data-i18n="manualAndTitle">Android 1.1.0-beta.2</h4>
+          <ul id="manual-and-list"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="optical-toast" role="status" aria-live="polite" hidden></div>
+
+
+  <script src="./variants/shared/turn.js"></script>
+  <script src="./variants/fusion/scripts/data.js"></script>
+  <script src="./variants/fusion/scripts/app.js"></script>
+  <script src="./variants/fusion/demo/demo.js"></script>
+</body>
+</html>
