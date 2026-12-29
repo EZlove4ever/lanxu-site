@@ -1,0 +1,47 @@
+name: Publish Lanxu
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble website and verify installer and manual downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/downloads
+          cp -r index.html variants assets public/
+          cd public/downloads
+          while read -r digest file; do
+            mkdir -p "$(dirname "$file")"
+            curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 180 \
+              "https://github.com/EZlove4ever/lanxu-site/releases/download/$file" -o "$file"
+            echo "$digest  $file" | sha256sum --check
+            grep -Fq "href=\"./downloads/$file\"" ../index.html
+          done < ../../downloads.sha256
+          test "$(grep -o 'href=\"./downloads/' ../index.html | wc -l)" -eq "$(wc -l < ../../downloads.sha256)"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

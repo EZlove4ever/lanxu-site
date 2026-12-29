@@ -25,9 +25,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./variants/fusion/styles/fusion.css">
-  <link rel="stylesheet" href="./variants/fusion/styles/pixel-canvas.css">
-  <link rel="stylesheet" href="./variants/fusion/demo/demo.css">
+  <link rel="stylesheet" href="./variants/fusion/styles/site.css">
+
+
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipLink">跳至正文</a>
@@ -197,7 +197,7 @@
                 <h3 id="d-sticky-title"></h3>
               </article>
               <figure class="d-piece d-piece-shot-win" data-d-piece="shot-win" tabindex="0">
-                <img id="d-shot-win-img" alt="" decoding="async">
+                <img id="d-shot-win-img" loading="lazy" alt="" decoding="async">
                 <figcaption class="d-shot-cap-bar"><span data-i18n="dWinCaption">Windows · 像素周日程</span><button data-d-zoom="win-week" class="d-zoom-chip" data-i18n="dZoomLabel">放大</button></figcaption>
               </figure>
               <article class="d-piece d-piece-date" data-d-piece="date" tabindex="0" data-i18n-aria="dDateAria">
@@ -210,10 +210,10 @@
                 <div id="d-ticket-clock" class="d-ticket-clock"></div><button id="d-focus-btn" class="d-ticket-btn"></button>
               </article>
               <figure class="d-piece d-piece-art" data-d-piece="art" tabindex="0">
-                <img id="d-art-img" alt=""><figcaption class="d-shot-cap-bar" data-i18n="dArtCaption">山岚印记</figcaption>
+                <img id="d-art-img" loading="lazy" alt=""><figcaption class="d-shot-cap-bar" data-i18n="dArtCaption">山岚印记</figcaption>
               </figure>
               <figure class="d-piece d-piece-shot-and" data-d-piece="shot-and" tabindex="0">
-                <img id="d-shot-and-img" alt="" decoding="async">
+                <img id="d-shot-and-img" loading="lazy" alt="" decoding="async">
                 <figcaption class="d-shot-cap-bar"><span>Android</span><button data-d-zoom="and-today" class="d-zoom-chip" data-i18n="dZoomLabel">放大</button></figcaption>
               </figure>
             </div>
@@ -566,8 +566,8 @@
           <article class="insider-card is-windows">
             <div class="release-head"><strong data-i18n="winBetaName">Windows 内测安装包</strong><span class="rel-tag" data-i18n="winBetaBadge">内测 · 未签名</span></div>
             <div class="release-meta-line" data-i18n="winBetaMeta">Windows 10 / 11 · x64 · 4.2.0-rc.4 · 77.2 MiB</div>
-            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="https://github.com/EZlove4ever/lanxu-site/releases/download/v4.2.0-rc.4/Lanxu-4.2.0-rc.4-Setup-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="winDirectBtn">下载 Windows 安装包 (.exe)</a></div>
-            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/v4.2.0-rc.4/Lanxu-Windows-4.2.0-rc.4-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="winPdfBtn">Windows 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/v4.2.0-rc.4" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
+            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="./downloads/v4.2.0-rc.4/Lanxu-4.2.0-rc.4-Setup-x64.exe" download target="_blank" rel="noopener noreferrer" data-i18n="winDirectBtn">下载 Windows 安装包 (.exe)</a></div>
+            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/v4.2.0-rc.4/Lanxu-4.2.0-rc.4-Setup-x64.exe" data-i18n="backupBtn">GitHub 备用下载</a> <a class="util-btn btn-xs" href="./downloads/v4.2.0-rc.4/Lanxu-Windows-4.2.0-rc.4-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="winPdfBtn">Windows 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/v4.2.0-rc.4" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
             <details class="sha-fold">
               <summary data-i18n="shaSummary">SHA-256 校验</summary>
               <div class="sha-row">
@@ -579,8 +579,8 @@
           <article class="insider-card is-android">
             <div class="release-head"><strong data-i18n="andBetaName">Android 内测安装包</strong><span class="rel-tag" data-i18n="andBetaBadge">内测</span></div>
             <div class="release-meta-line" data-i18n="andBetaMeta">Android 8.0+ · 1.1.0-beta.2 · 3.11 MiB</div>
-            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="https://github.com/EZlove4ever/lanxu-site/releases/download/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2.apk" target="_blank" rel="noopener noreferrer" data-i18n="andDirectBtn">下载 Android 安装包 (.apk)</a></div>
-            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="andPdfBtn">Android 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/android-v1.1.0-beta.2" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
+            <div class="insider-primary-row"><a class="btn-primary btn-download-direct" href="./downloads/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2.apk" download target="_blank" rel="noopener noreferrer" data-i18n="andDirectBtn">下载 Android 安装包 (.apk)</a></div>
+            <div class="release-links"><a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/download/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2.apk" data-i18n="backupBtn">GitHub 备用下载</a> <a class="util-btn btn-xs" href="./downloads/android-v1.1.0-beta.2/Lanxu-Android-1.1.0-beta.2-Manual.pdf" target="_blank" rel="noopener noreferrer" data-i18n="andPdfBtn">Android 手册 PDF</a> <a class="util-btn btn-xs" href="https://github.com/EZlove4ever/lanxu-site/releases/tag/android-v1.1.0-beta.2" target="_blank" rel="noopener noreferrer" data-i18n="releasePageBtn">发布页</a></div>
             <details class="sha-fold">
               <summary data-i18n="shaSummary">SHA-256 校验</summary>
               <div class="sha-row">
@@ -651,8 +651,8 @@
     <div class="dialog-body">
       <p class="manual-intro" data-i18n="manualIntro">内容与软件内「设置 → 帮助与操作手册」一致。下载 PDF 后可离线查阅。</p>
       <div class="manual-previews">
-        <figure class="manual-preview-card"><img id="manual-win-img" alt=""><figcaption id="manual-win-cap"></figcaption></figure>
-        <figure class="manual-preview-card"><img id="manual-and-img" alt=""><figcaption id="manual-and-cap"></figcaption></figure>
+        <figure class="manual-preview-card"><img id="manual-win-img" loading="lazy" alt=""><figcaption id="manual-win-cap"></figcaption></figure>
+        <figure class="manual-preview-card"><img id="manual-and-img" loading="lazy" alt=""><figcaption id="manual-and-cap"></figcaption></figure>
       </div>
       <div class="manual-grid">
         <section class="manual-box">
@@ -671,8 +671,8 @@
 
 
   <script src="./variants/shared/turn.js"></script>
-  <script src="./variants/fusion/scripts/data.js"></script>
-  <script src="./variants/fusion/scripts/app.js"></script>
-  <script src="./variants/fusion/demo/demo.js"></script>
+  <script src="./variants/fusion/scripts/site.js"></script>
+
+
 </body>
 </html>
